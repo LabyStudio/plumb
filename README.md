@@ -1,10 +1,10 @@
 <img src=".github/assets/header.png" alt="Plumb" width="215">
 
-**Plumb** is a KDE Plasma system tray applet that routes audio between apps and devices on
-PipeWire, as a matrix: rows make sound, columns receive it. Click a crossing to connect.
-
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![AUR](https://img.shields.io/aur/version/plumb)](https://aur.archlinux.org/packages/plumb)
+
+**Plumb** is a KDE Plasma system tray applet that routes audio between apps and devices on
+PipeWire, as a matrix: rows make sound, columns receive it. Click a crossing to connect.
 
 ![Plumb opened from the system tray: a music player routed into a voice chat as well as the headphones](.github/assets/plumb-tray.png)
 
