@@ -6,7 +6,7 @@ PipeWire, as a matrix: rows make sound, columns receive it. Click a crossing to 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![AUR](https://img.shields.io/aur/version/plumb)](https://aur.archlinux.org/packages/plumb)
 
-![Plumb's popup: a music player routed into a voice chat as well as the headphones](.github/assets/plumb-popup.png)
+![Plumb opened from the system tray: a music player routed into a voice chat as well as the headphones](.github/assets/plumb-tray.png)
 
 - **Instrument → voice chat**: click the crossing of your music app and your voice chat app
   (Apps column), and the chat hears it like a microphone.
