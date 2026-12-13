@@ -42,7 +42,7 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           gh release view "v${VERSION}" -R "$GITHUB_REPOSITORY" --json body -q .body > release-notes.md
-      - uses: LabyStudio/opendesktop-publish@v0
+      - uses: LabyStudio/opendesktop-publish@v1
         with:
           product-id: 2384175
           username: ${{ secrets.OPENDESKTOP_USERNAME }}
