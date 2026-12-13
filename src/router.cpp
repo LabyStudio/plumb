@@ -1552,6 +1552,38 @@ void Router::load()
         m_meta.insert(it.key(), m);
     }
     m_showMonitors = root.value(QStringLiteral("showMonitors")).toBool(false);
+    pruneMeta();
+}
+
+// Every app and device ever seen gets a meta entry. Forget the ones not seen for
+// 90 days that nothing refers to (no rule, not hidden or shown by hand), so the
+// config does not grow forever. Entries from before lastSeen existed start aging now.
+void Router::pruneMeta()
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    const qint64 maxAge = 90LL * 24 * 3600 * 1000;
+    QSet<QString> used(m_userHidden.cbegin(), m_userHidden.cend());
+    used.unite(m_userShown);
+    for (const Rule &r : std::as_const(m_rules)) {
+        used.insert(r.src);
+        used.insert(r.dst);
+    }
+    bool changed = false;
+    for (auto it = m_meta.begin(); it != m_meta.end();) {
+        if (it->lastSeen <= 0) {
+            it->lastSeen = now;
+            changed = true;
+        }
+        if (now - it->lastSeen > maxAge && !used.contains(it.key())) {
+            it = m_meta.erase(it);
+            changed = true;
+        } else {
+            ++it;
+        }
+    }
+    if (changed) {
+        scheduleSave();
+    }
 }
 
 void Router::save()

@@ -142,7 +142,12 @@ Item {
     }
 
     // Only when the name doesn't fit, or to say it is the default output.
-    QQC2.ToolTip.visible: hover.hovered && !header.capture && (nameLabel.truncated || header.isDefault)
-    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-    QQC2.ToolTip.text: header.name + (header.isDefault ? "\nDefault output" : "")
+    // Its own tooltip (not the shared attached one) so it can show plain text:
+    // the name comes from another program.
+    QQC2.ToolTip {
+        visible: hover.hovered && !header.capture && (nameLabel.truncated || header.isDefault)
+        delay: Kirigami.Units.toolTipDelay
+        textFormat: Text.PlainText
+        text: header.name + (header.isDefault ? "\nDefault output" : "")
+    }
 }

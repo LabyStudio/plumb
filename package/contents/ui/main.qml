@@ -20,6 +20,7 @@ PlasmoidItem {
     Plasmoid.icon: piping ? "plumb-tray-active-symbolic" : "plumb-tray-symbolic"
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     toolTipMainText: Plasmoid.title
+    toolTipTextFormat: Text.PlainText // the routes name apps, which name themselves
     toolTipSubText: piping ? Router.activePipes.join("\n") : "Route audio between apps and devices"
 
     // Freeze the row/column order while the popup is open, so nothing moves under the cursor.

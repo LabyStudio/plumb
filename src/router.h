@@ -158,6 +158,7 @@ private:
     void rebuild();
     void reconcile();
     void scheduleSave();
+    void pruneMeta();
     void load();
     void save();
 

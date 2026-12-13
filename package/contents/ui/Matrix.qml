@@ -298,7 +298,10 @@ Item {
             onTriggered: Router.makeDefault(endpointMenu.key, endpointMenu.sourceSide)
         }
         QQC2.MenuItem {
-            text: endpointMenu.isHidden ? "Show “%1”".arg(endpointMenu.name) : "Hide “%1”".arg(endpointMenu.name)
+            // Menu items render rich text with mnemonics: keep a name from another
+            // program from becoming markup (< >) or a shortcut (&).
+            readonly property string safeName: endpointMenu.name.replace(/</g, "‹").replace(/>/g, "›").replace(/&/g, "&&")
+            text: endpointMenu.isHidden ? "Show “%1”".arg(safeName) : "Hide “%1”".arg(safeName)
             icon.name: endpointMenu.isHidden ? "view-visible" : "view-hidden"
             onTriggered: Router.setHidden(endpointMenu.key, !endpointMenu.isHidden)
         }

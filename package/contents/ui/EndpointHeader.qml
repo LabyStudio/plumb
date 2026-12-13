@@ -105,9 +105,14 @@ Item {
         }
     }
 
-    QQC2.ToolTip.visible: hover.hovered && (header.name.length > 22 || header.isDefault)
-    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-    QQC2.ToolTip.text: (header.subtitle ? header.name + "\n" + header.subtitle : header.name) + (header.isDefault ? "\nDefault input" : "")
+    // Its own tooltip (not the shared attached one) so it can show plain text:
+    // names come from other programs.
+    QQC2.ToolTip {
+        visible: hover.hovered && (header.name.length > 22 || header.isDefault)
+        delay: Kirigami.Units.toolTipDelay
+        textFormat: Text.PlainText
+        text: (header.subtitle ? header.name + "\n" + header.subtitle : header.name) + (header.isDefault ? "\nDefault input" : "")
+    }
 
     component AppIcon: Item {
         property string iconName
