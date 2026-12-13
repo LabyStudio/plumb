@@ -1,9 +1,8 @@
 name: KDE Store
 
-# Updates https://store.kde.org/p/2384175/ for a release: uploads the Arch
-# package and the source tarball of the GitHub release (replacing the previous
-# version's), sets the product's Version field and adds a changelog entry from
-# the release notes. The "latest" link to GitHub's releases stays.
+# Publishes a GitHub release to https://store.kde.org/p/2384175/: uploads the
+# Arch package and the source tarball (archiving the previous version's), sets
+# the product's Version field and adds the release notes as a changelog entry.
 # Called by release.yml; run it by hand (dry run by default) to check it.
 on:
   workflow_call:
@@ -32,30 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Download the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-        run: |
-          if [ -z "$VERSION" ]; then
-            VERSION=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
-            VERSION=${VERSION#v}
-          fi
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          gh release view "v${VERSION}" -R "$GITHUB_REPOSITORY" --json body -q .body > release-notes.md
-          gh release download "v${VERSION}" -R "$GITHUB_REPOSITORY" -D dist -p '*.pkg.tar.zst' -p '*.tar.gz'
       - uses: LabyStudio/opendesktop-publish@v1
         with:
           product-id: 2384175
           username: ${{ secrets.OPENDESKTOP_USERNAME }}
           password: ${{ secrets.OPENDESKTOP_PASSWORD }}
-          version: ${{ env.VERSION }}
-          files: |
-            dist/*.pkg.tar.zst  description="Arch Linux package, x86_64 (also on the AUR: paru -S plumb)"
-            dist/*.tar.gz       description="Source code; build steps on GitHub"
+          # The GitHub release: its assets, its tag as the version, its notes
+          # as the changelog.
+          release: ${{ inputs.version && format('v{0}', inputs.version) || 'latest' }}
+          release-assets: |
+            *.pkg.tar.zst  description="Arch Linux package, x86_64 (also on the AUR: paru -S plumb)"
+            *.tar.gz       description="Source code; build steps on GitHub"
           # Plumb has a compiled plugin, so Get New Widgets can't install it:
           # keep these files off that list.
           ocs-compatible: false
           archive-previous: replaced
-          changelog-file: release-notes.md
           dry-run: ${{ inputs.dry-run }}
