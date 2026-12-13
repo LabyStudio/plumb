@@ -3,7 +3,8 @@ name: Release
 # A release happens when a push to main changes the version in
 # CMakeLists.txt (project(... VERSION x.y.z)), or by hand (Run workflow).
 # It tags vX.Y.Z, publishes a GitHub release with the source tarball and the
-# Arch package, and pushes the matching PKGBUILD to the AUR.
+# Arch package, pushes the matching PKGBUILD to the AUR and updates the
+# KDE Store listing (kde-store.yml).
 on:
   push:
     branches: [main]
@@ -98,6 +99,13 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "${GITHUB_REPOSITORY#*/} ${VERSION}" \
             --notes-file release-notes.md
+
+  kde-store:
+    needs: [version, release]
+    uses: ./.github/workflows/kde-store.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+    secrets: inherit
 
   aur:
     needs: [version, release]
