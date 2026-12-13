@@ -122,7 +122,14 @@ PlasmoidItem {
             case PlasmaCore.Types.RightEdge: return Qt.LeftEdge
             default: return Qt.TopEdge
         }
-        floating: Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets
+        // As Plasma's own applet popups (CompactApplet.qml): a floating panel keeps its
+        // popups a gap away, and follows the panel when it stops floating. Inside the
+        // system tray the applet's own hints don't carry the panel's floating state (the
+        // tray shows its items' popups itself), so ask the containment too.
+        // "floating" is only for applets placed on the desktop.
+        margin: ((Plasmoid.containmentDisplayHints | (Plasmoid.containment?.containmentDisplayHints ?? 0))
+                 & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
+        floating: Plasmoid.location === PlasmaCore.Types.Floating
         removeBorderStrategy: floating ? PlasmaCore.PopupPlasmaWindow.AtScreenEdges
                                        : PlasmaCore.PopupPlasmaWindow.AtScreenEdges | PlasmaCore.PopupPlasmaWindow.AtPanelEdges
         hideOnWindowDeactivate: true
