@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#232629; } .ColorScheme-Highlight { color:#3daee9; }</style>
+  <g class="ColorScheme-Text" fill="currentColor">
+    <circle cx="5" cy="6" r="2.5"/>
+    <circle cx="5" cy="16" r="2.5"/>
+  </g>
+  <g class="ColorScheme-Highlight" fill="currentColor">
+    <circle cx="17" cy="11" r="2.5"/>
+    <path d="M7 6.2c4 0 4 4.3 7.6 4.3v1.1C10.4 11.6 10.4 7.3 7 7.3zM7 15.8c4 0 4-4.3 7.6-4.3v1.1c-3.4 0-3.4 4.3-7.6 4.3z" />
+  </g>
+</svg>

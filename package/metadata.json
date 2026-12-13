@@ -1,0 +1,23 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LabyStudio"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Route audio between apps and devices, and remember it",
+        "EnabledByDefault": true,
+        "Icon": "de.labystudio.plumb",
+        "Id": "de.labystudio.plumb",
+        "License": "MIT",
+        "Name": "Audio Routing",
+        "Version": "1.0.0",
+        "Website": "https://github.com/LabyStudio/plumb",
+        "BugReportUrl": "https://github.com/LabyStudio/plumb/issues"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}
