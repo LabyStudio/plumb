@@ -51,8 +51,8 @@ jobs:
           password: ${{ secrets.OPENDESKTOP_PASSWORD }}
           version: ${{ env.VERSION }}
           files: |
-            dist/*.pkg.tar.zst  package-type=arch   architecture=x86_64 description="Arch Linux package (also on the AUR: paru -S plumb)"
-            dist/*.tar.gz       package-type=source description="Source code; build steps on GitHub"
+            dist/*.pkg.tar.zst  description="Arch Linux package, x86_64 (also on the AUR: paru -S plumb)"
+            dist/*.tar.gz       description="Source code; build steps on GitHub"
           # Plumb has a compiled plugin, so Get New Widgets can't install it:
           # keep these files off that list.
           ocs-compatible: false
