@@ -389,7 +389,7 @@ uint32_t Router::ownDeviceTarget(const PwNode &node, const PwClient *client) con
     // Different processes of one app (Electron's audio helper vs. its main process).
     const WindowTask *a = m_windows.forPid(streamPid);
     const WindowTask *b = m_windows.forPid(devPid);
-    return a && b && !a->appId.isEmpty() && a->appId == b->appId ? dev->id : 0;
+    return a && b && !a->id.isEmpty() && a->id == b->id ? dev->id : 0;
 }
 
 QList<Endpoint> Router::ordered(const QHash<QString, Endpoint> &present, bool sourceSide, QStringList &frozenOrder)
@@ -411,7 +411,7 @@ QList<Endpoint> Router::ordered(const QHash<QString, Endpoint> &present, bool so
     QSet<QString> ghosts;
     QHash<QString, WindowTask> running;
     for (const WindowTask &t : m_windows.apps()) {
-        const QString k = QStringLiteral("app:") + t.appId.toLower();
+        const QString k = QStringLiteral("app:") + t.id;
         running.insert(k, t);
         ghosts.insert(k);
     }

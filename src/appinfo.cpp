@@ -265,7 +265,7 @@ Identity AppInfo::identifyRaw(const PwNode &node, const PwClient *client, bool s
     id.app = true;
 
     if (task && !task->appId.isEmpty()) {
-        id.key = QStringLiteral("app:") + task->appId.toLower();
+        id.key = QStringLiteral("app:") + task->id;
         id.name = cleanAppName(task->appName);
         id.icon = taskIcon(*task, id.key);
         if (!id.name.isEmpty() && !id.icon.isEmpty()) {

@@ -18,6 +18,11 @@ struct WindowTask {
     QString appId; // desktop file id, e.g. "vesktop" — stable across restarts
     QString appName; // e.g. "Discord"
     QIcon icon; // the taskbar icon
+    // What Plumb keys the app by (lowercase): the desktop id, or for a separate
+    // program that shares its parent's desktop id (a game started by its launcher)
+    // "<desktop id>/<program>", so the two get separate entries.
+    QString id;
+    bool split = false;
 };
 
 class WindowIndex : public QObject
@@ -47,6 +52,7 @@ Q_SIGNALS:
 private:
     void reindex();
     static int parentPid(int pid);
+    static QString programName(int pid);
 
     TaskManager::WindowTasksModel *m_model = nullptr;
     QHash<int, WindowTask> m_byPid;
