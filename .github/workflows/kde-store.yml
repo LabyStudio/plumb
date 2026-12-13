@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to publish (default: the latest GitHub release)
+        description: "Version to publish (default: the latest GitHub release)"
         required: false
       dry-run:
         description: Only sign in and show what would change
