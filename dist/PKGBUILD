@@ -1,6 +1,6 @@
 # Builds the Plumb Plasma applet from this checkout.
 pkgname=plumb
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Plasma system tray applet to route audio between apps and devices (PipeWire)"
 arch=('x86_64')

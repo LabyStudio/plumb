@@ -13,7 +13,7 @@
         "Id": "de.labystudio.plumb",
         "License": "MIT",
         "Name": "Audio Routing",
-        "Version": "1.0.1",
+        "Version": "1.0.2",
         "Website": "https://github.com/LabyStudio/plumb",
         "BugReportUrl": "https://github.com/LabyStudio/plumb/issues"
     },
