@@ -11,15 +11,13 @@ KCM.SimpleKCM {
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
+            // Index from a fixed list, not indexOfValue(): that can run before the model is
+            // loaded, return -1 (blank) and never re-run.
+            readonly property var styles: ["plumb", "volume"]
             Kirigami.FormData.label: "Panel icon:"
-            textRole: "text"
-            valueRole: "value"
-            model: [
-                { text: "Plumb icon", value: "plumb" },
-                { text: "System volume icon (follows volume and mute)", value: "volume" }
-            ]
-            currentIndex: indexOfValue(cfg_iconStyle)
-            onActivated: cfg_iconStyle = currentValue
+            model: ["Plumb icon", "System volume icon (follows volume and mute)"]
+            currentIndex: Math.max(0, styles.indexOf(cfg_iconStyle))
+            onActivated: index => cfg_iconStyle = styles[index]
         }
 
         QQC2.SpinBox {
