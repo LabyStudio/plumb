@@ -8,6 +8,7 @@ import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.volume as PA
 import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.plasmoid
 
 PlasmaComponents3.Popup {
     id: popup
@@ -16,6 +17,8 @@ PlasmaComponents3.Popup {
     property string name
     property bool sourceSide
     property bool vertical
+    // Slider direction: top headers default to vertical, left headers to horizontal; both can be flipped in settings.
+    readonly property bool sliderVertical: vertical ? !Plasmoid.configuration.topSlidersHorizontal : Plasmoid.configuration.leftSlidersVertical
 
     readonly property int volume: key ? Router.volume(key, sourceSide, Router.levels + Router.revision) : -1
     readonly property bool muted: key ? Router.volumeMuted(key, sourceSide, Router.levels + Router.revision) : false
@@ -79,7 +82,7 @@ PlasmaComponents3.Popup {
         Loader {
             id: loader
             Layout.alignment: Qt.AlignHCenter
-            sourceComponent: popup.vertical ? columnLayout : rowLayout
+            sourceComponent: popup.sliderVertical ? columnLayout : rowLayout
             // Right-click anywhere on it (the slider is thin) resets to 100 %.
             TapHandler {
                 acceptedButtons: Qt.RightButton

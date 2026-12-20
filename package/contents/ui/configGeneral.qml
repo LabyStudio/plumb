@@ -6,6 +6,8 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     property string cfg_iconStyle
     property int cfg_iconSize
+    property bool cfg_topSlidersHorizontal
+    property bool cfg_leftSlidersVertical
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -28,6 +30,18 @@ KCM.SimpleKCM {
             textFromValue: v => v === 0 ? "Fit panel" : v + " px"
             valueFromText: t => t.startsWith("Fit") ? 0 : parseInt(t)
             onValueModified: cfg_iconSize = value
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: "Volume sliders:"
+            text: "Horizontal for top items (outputs)"
+            checked: cfg_topSlidersHorizontal
+            onToggled: cfg_topSlidersHorizontal = checked
+        }
+        QQC2.CheckBox {
+            text: "Vertical for left items (apps and inputs)"
+            checked: cfg_leftSlidersVertical
+            onToggled: cfg_leftSlidersVertical = checked
         }
     }
 }
