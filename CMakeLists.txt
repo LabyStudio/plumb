@@ -20,10 +20,14 @@ find_package(PlasmaQuick REQUIRED)
 # Where libplasma was packaged without a configuration name (Arch), link that build,
 # never a stray Debug build an old manual install may have left next to it: its old
 # sonames would keep the plugin from loading. Elsewhere CMake's normal choice stands.
+# Whatever the build type is called: distribution packages use "None", for example.
+string(TOUPPER "${CMAKE_BUILD_TYPE}" _build_type)
+set(_build_types RELEASE RELWITHDEBINFO MINSIZEREL DEBUG NONE ${_build_type})
+list(REMOVE_DUPLICATES _build_types)
 foreach(t Plasma::Plasma Plasma::PlasmaQuick)
     get_target_property(_configs ${t} IMPORTED_CONFIGURATIONS)
     if("NOCONFIG" IN_LIST _configs)
-        foreach(cfg RELEASE RELWITHDEBINFO MINSIZEREL DEBUG)
+        foreach(cfg ${_build_types})
             set_property(TARGET ${t} PROPERTY MAP_IMPORTED_CONFIG_${cfg} NOCONFIG)
         endforeach()
     endif()
