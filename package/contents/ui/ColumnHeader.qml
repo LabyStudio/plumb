@@ -130,15 +130,14 @@ Item {
         lineHeight: 0.95
     }
 
-    QQC2.Label {
+    VolumeBar {
         visible: header.volume >= 0
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        text: header.volumeMuted ? "Muted" : header.volume + "%"
-        font.pointSize: Kirigami.Theme.smallFont.pointSize
-        font.features: { "tnum": 1 }
-        color: header.volumeMuted || header.volume === 0 ? Kirigami.Theme.negativeTextColor
-             : header.volume > 100 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
+        width: Math.max(implicitWidth, parent.width - Kirigami.Units.smallSpacing * 2)
+        vertical: false
+        volume: header.volume
+        muted: header.volumeMuted
     }
 
     // Only when the name doesn't fit, or to say it is the default output.

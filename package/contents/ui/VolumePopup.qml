@@ -6,6 +6,9 @@ import QtQuick.Layouts
 import de.labystudio.plumb.private
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.volume as PA
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.plasmoid
 
 PlasmaComponents3.Popup {
     id: popup
@@ -14,6 +17,8 @@ PlasmaComponents3.Popup {
     property string name
     property bool sourceSide
     property bool vertical
+    // Slider direction: top headers default to vertical, left headers to horizontal; both can be flipped in settings.
+    readonly property bool sliderVertical: vertical ? !Plasmoid.configuration.topSlidersHorizontal : Plasmoid.configuration.leftSlidersVertical
 
     readonly property int volume: key ? Router.volume(key, sourceSide, Router.levels + Router.revision) : -1
     readonly property bool muted: key ? Router.volumeMuted(key, sourceSide, Router.levels + Router.revision) : false
@@ -65,18 +70,77 @@ PlasmaComponents3.Popup {
     padding: Kirigami.Units.smallSpacing * 2
     closePolicy: PlasmaComponents3.Popup.CloseOnEscape | PlasmaComponents3.Popup.CloseOnPressOutside
 
-    contentItem: Loader {
-        id: loader
-        sourceComponent: popup.vertical ? columnLayout : rowLayout
-        // Right-click anywhere on it (the slider is thin) resets to 100 %.
-        TapHandler {
-            acceptedButtons: Qt.RightButton
-            onTapped: popup.reset()
+    // Device keys are "dev:<node.name>"; node.name is the PulseAudio device name.
+    readonly property string deviceName: key.startsWith("dev:") ? key.slice(4) : ""
+
+    PA.SourceModel { id: paSources }
+    PA.SinkModel { id: paSinks }
+
+    contentItem: ColumnLayout {
+        spacing: Kirigami.Units.smallSpacing
+
+        Loader {
+            id: loader
+            Layout.alignment: Qt.AlignHCenter
+            sourceComponent: popup.sliderVertical ? columnLayout : rowLayout
+            // Right-click anywhere on it (the slider is thin) resets to 100 %.
+            TapHandler {
+                acceptedButtons: Qt.RightButton
+                onTapped: popup.reset()
+            }
+        }
+
+        // Port selector, like Plasma's volume applet (e.g. Internal vs Headset Microphone).
+        Repeater {
+            model: popup.deviceName ? (popup.sourceSide ? paSources : paSinks) : null
+            delegate: ColumnLayout {
+                id: portBox
+                readonly property var device: model.PulseObject
+                readonly property var ports: model.Ports || []
+                readonly property int activePort: model.ActivePortIndex
+                visible: model.Name === popup.deviceName && ports.length > 1
+                spacing: Kirigami.Units.smallSpacing
+
+                Kirigami.Separator { Layout.fillWidth: true }
+
+                // Button showing the active port; opens a native menu with ticks, like Plasma's
+                // volume applet. A menu is its own window, so it never gets squeezed by this popup.
+                PlasmaComponents3.ToolButton {
+                    id: portButton
+                    Layout.fillWidth: true
+                    icon.name: "arrow-down"
+                    text: portBox.ports[portBox.activePort] ? portBox.ports[portBox.activePort].description : ""
+                    onClicked: {
+                        portMenu.visualParent = portButton
+                        portMenu.openRelative()
+                    }
+                }
+
+                PlasmaExtras.Menu {
+                    id: portMenu
+                    placement: PlasmaExtras.Menu.BottomPosedLeftAlignedPopup
+                }
+                Instantiator {
+                    model: portBox.ports
+                    delegate: PlasmaExtras.MenuItem {
+                        required property var modelData
+                        required property int index
+                        // 2 = PulseAudioQt::Port::Unavailable; keep the active one visible regardless.
+                        visible: modelData.availability !== 2 || index === portBox.activePort
+                        text: modelData.description
+                        checkable: true
+                        checked: index === portBox.activePort
+                        onClicked: portBox.device.activePortIndex = index
+                    }
+                    onObjectAdded: (index, object) => portMenu.addMenuItem(object)
+                    onObjectRemoved: (index, object) => portMenu.removeMenuItem(object)
+                }
+            }
         }
     }
     // Sized by what is shown, not by the frame's own minimum.
-    width: (loader.item ? loader.item.implicitWidth : 0) + leftPadding + rightPadding
-    height: (loader.item ? loader.item.implicitHeight : 0) + topPadding + bottomPadding
+    width: contentItem.implicitWidth + leftPadding + rightPadding
+    height: contentItem.implicitHeight + topPadding + bottomPadding
 
     Component {
         id: columnLayout

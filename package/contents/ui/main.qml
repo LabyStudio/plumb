@@ -11,13 +11,21 @@ import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
 import de.labystudio.plumb.private
+import org.kde.plasma.private.volume as PA
 
 PlasmoidItem {
     id: root
 
     readonly property bool piping: Router.activePipes.length > 0
 
-    Plasmoid.icon: piping ? "plumb-tray-active-symbolic" : "plumb-tray-symbolic"
+    readonly property string plumbIconName: piping ? "plumb-tray-active-symbolic" : "plumb-tray-symbolic"
+    // Same expression as Plasma's own volume applet (org.kde.plasma.volume).
+    readonly property string volumeIconName: PA.PreferredDevice.sink && PA.PreferredDevice.sink.name !== "auto_null"
+        ? PA.AudioIcon.forVolume(Math.round(PA.PreferredDevice.sink.volume / PA.PulseAudio.NormalVolume * 100.0), PA.PreferredDevice.sink.muted, "")
+        : PA.AudioIcon.forVolume(0, true, "")
+    readonly property bool useVolumeIcon: Plasmoid.configuration.iconStyle === "volume"
+
+    Plasmoid.icon: useVolumeIcon ? volumeIconName : plumbIconName
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     toolTipMainText: Plasmoid.title
     toolTipTextFormat: Text.PlainText // the routes name apps, which name themselves
@@ -105,8 +113,13 @@ PlasmoidItem {
         hoverEnabled: true
         onClicked: root.togglePopup()
 
+        readonly property int fit: Math.min(width, height)
+        readonly property int iconPx: Plasmoid.configuration.iconSize > 0 ? Math.min(Plasmoid.configuration.iconSize, fit) : fit
+
         Kirigami.Icon {
-            anchors.fill: parent
+            anchors.centerIn: parent
+            width: parent.iconPx
+            height: parent.iconPx
             source: Plasmoid.icon
             active: parent.containsMouse
         }

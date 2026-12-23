@@ -95,13 +95,14 @@ Item {
             }
         }
 
-        QQC2.Label {
+        VolumeBar {
             visible: header.volume >= 0
-            text: header.volumeMuted ? "Muted" : header.volume + "%"
-            font.pointSize: Kirigami.Theme.smallFont.pointSize
-            font.features: { "tnum": 1 }
-            color: header.volumeMuted || header.volume === 0 ? Kirigami.Theme.negativeTextColor
-                 : header.volume > 100 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
+            Layout.fillHeight: true
+            Layout.topMargin: Kirigami.Units.smallSpacing
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            vertical: true
+            volume: header.volume
+            muted: header.volumeMuted
         }
     }
 
